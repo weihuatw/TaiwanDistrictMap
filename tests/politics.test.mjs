@@ -115,6 +115,20 @@ test('failed/malformed shards evict cache and never commit partial records', asy
   assert.equal(repository.get('president',code),null);
   await repository.load('president','villages/63000080.geojson'); assert.equal(attempt,3);
 });
+test('politics revalidates a cached manifest from before the 2026 mode was published', async () => {
+  const cached = structuredClone(manifest);
+  delete cached.paths['mayor-2026'];
+  delete cached.coverage['mayor-2026'];
+  let requests = 0;
+  const repository = new PoliticsRepository('/data/politics/', async (url, init) => {
+    assert.equal(url, '/data/politics/manifest.json');
+    requests++;
+    return response(init?.cache === 'no-cache' ? manifest : cached);
+  });
+  const results = await Promise.all([repository.manifest(), repository.manifest()]);
+  assert.ok(results.every(data => data.paths['mayor-2026'] === 'mayor/2026/'));
+  assert.equal(requests, 1);
+});
 test('manifest failure retries and unsafe manifest path is rejected', async () => {
   let n = 0;
   const repository = new PoliticsRepository('/data/politics/', async () => {

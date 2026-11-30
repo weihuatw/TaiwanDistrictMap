@@ -43,7 +43,10 @@ export class PoliticsRepository {
   get(mode: PoliticalMode, code: string) { return this.records.get(`${mode}:${code}`) ?? null; }
   async manifest() {
     if (!this.manifestRequest) this.manifestRequest = (async () => {
-      const response = await this.fetcher(`${this.base}manifest.json`, { signal: AbortSignal.timeout(20_000) });
+      // The app and stable manifest URL can be cached across different releases.
+      const response = await this.fetcher(`${this.base}manifest.json`, {
+        cache: 'no-cache', signal: AbortSignal.timeout(20_000),
+      });
       if (!response.ok) throw new Error('Politics manifest unavailable');
       const data: PoliticalManifest = await response.json();
       if (data.schemaVersion !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(data.snapshot) || !data.colors || !data.coverage || !Array.isArray(data.sources) || !Array.isArray(data.notes)) throw new Error('Invalid politics manifest');
