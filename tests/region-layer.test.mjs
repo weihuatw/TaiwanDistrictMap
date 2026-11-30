@@ -190,7 +190,7 @@ test('School catchment emphasis uses an independent outline source above compari
   assert.deepEqual(f.sources.get('emphasis').data.features, [highlighted]);
   assert.equal(f.layers.get('emphasis-line').source, 'emphasis');
   assert.deepEqual(f.layers.get('emphasis-casing').paint['line-color'], '#fff');
-  assert.deepEqual(f.layers.get('emphasis-line').paint['line-color'], '#174a7e');
+  assert.deepEqual(f.layers.get('emphasis-line').paint['line-color'], ['to-color', ['get', 'color'], '#174a7e']);
   assert.ok(f.layers.get('emphasis-casing').paint['line-width'][4] > f.layers.get('emphasis-line').paint['line-width'][4]);
   f.layer.render(view('comparison-next'), [], false, undefined, { type: 'FeatureCollection', features: [] });
   f.tick();

@@ -15,7 +15,7 @@ import type { createMapShell } from '../../ui/map-shell';
 type FactTarget = ReturnType<typeof populationTarget> & { townCode: string | null };
 type FactCard = { element: HTMLDetailsElement; summary: HTMLElement; body: HTMLElement };
 type FactData = { income: IncomeRepository; housing: HousingRepository; school: SchoolRepository; politics: PoliticsRepository };
-const MODES: PoliticalMode[] = ['officials', 'mayor', 'president'];
+const MODES = ['officials', 'mayor', 'president'] as const satisfies readonly PoliticalMode[];
 const HOUSING_YEAR = 2025;
 const HOUSING_GROUP: HousingGroup = 'standard';
 
@@ -297,7 +297,7 @@ function schoolListItem(school: School, manifest: SchoolManifest, villageCode: s
 function renderNationalPolitics(card: FactCard, byMode: Map<PoliticalMode, Record<string, PoliticalRecord>>, manifest: PoliticalManifest) {
   card.summary.textContent = '縣市首長黨籍 · 2022／2024 得票政黨分布';
   const content: HTMLElement[] = [text('p', `名錄與選舉資料快照：${manifest.snapshot}。各縣市／選舉分開統計，不合併成單一全臺勝選政黨。`)];
-  const labels: Record<PoliticalMode, string> = { officials: '各縣市首長黨籍', mayor: '2022 縣市長選舉', president: '2024 總統副總統選舉' };
+  const labels: Record<typeof MODES[number], string> = { officials: '各縣市首長黨籍', mayor: '2022 縣市長選舉', president: '2024 總統副總統選舉' };
   for (const mode of MODES) {
     const counts = new Map<string, number>(); let missing = 0;
     for (const record of Object.values(byMode.get(mode) ?? {})) {

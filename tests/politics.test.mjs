@@ -14,16 +14,41 @@ test('politics uses safe boundary paths and preserves leading zero codes', () =>
   assert.throws(() => politicalPath('../counties.geojson'));
   assert.throws(() => politicalPath('towns/9007.geojson'));
   assert.equal(defaultMode('county'), 'officials'); assert.equal(defaultMode('town'), 'mayor'); assert.equal(defaultMode('village'), 'officials');
-  assert.deepEqual(availableModes('county'), ['officials','mayor','president']);
-  assert.deepEqual(availableModes('town'), ['mayor','president']);
-  assert.deepEqual(availableModes('village'), ['officials','mayor','president']);
+  assert.deepEqual(availableModes('county'), ['officials','mayor-2026','mayor','president']);
+  assert.deepEqual(availableModes('town'), ['mayor-2026','mayor','president']);
+  assert.deepEqual(availableModes('village'), ['officials','mayor-2026','mayor','president']);
   assert.equal(modeForLevel('town', 'president', 'mayor'), 'president');
   assert.equal(modeForLevel('county', 'president', 'officials'), 'president');
   assert.equal(modeForLevel('county', 'mayor', 'officials'), 'mayor');
   assert.equal(modeForLevel('town', 'officials', undefined), 'mayor');
+  for (const level of ['county', 'town', 'village']) assert.equal(modeForLevel(level, 'mayor-2026', 'mayor'), 'mayor-2026');
 });
+test('2026 mayor mode loads official municipal and county votes to village detail', async () => {
+  const mode = 'mayor-2026';
+  const repository = new PoliticsRepository('/data/politics/', async url => {
+    const file = url.replace('/data/politics/', '');
+    const value = JSON.parse(await readFile(new URL(`../public/data/politics/${file}`, import.meta.url)));
+    return response(value);
+  });
+  await Promise.all(['counties', 'towns/63000', 'villages/63000080', 'villages/10013030', 'villages/09007010']
+    .map(file => repository.load(mode, `${file}.geojson`)));
+  assert.equal(repository.get(mode, '63000').electionId, 'municipal-2026');
+  assert.equal(repository.get(mode, '63000080').name, '文山區');
+  const municipal = repository.get(mode, '63000080001');
+  assert.equal(municipal.name, '景行里');
+  assert.equal(municipal.validVotes, 4546);
+  assert.equal(municipal.invalidVotes, 28);
+  assert.equal(municipal.electors, 6191);
+  assert.equal(winners(municipal.candidates)[0].votes, 2495);
+  const county = repository.get(mode, '10013030001');
+  assert.equal(county.electionId, 'county-2026');
+  assert.equal(recordColor(county, manifest.colors), manifest.colors['民主進步黨']);
+  assert.equal(repository.get(mode, '09007010001').name, '介壽村');
+  assert.equal(repository.get(mode, '09007010007'), null);
+});
+
 test('national mayor and presidential modes have a winner record for every county', async () => {
-  for (const mode of ['mayor','president']) {
+  for (const mode of ['mayor-2026','mayor','president']) {
     const folder = manifest.paths[mode];
     const shard = JSON.parse(await readFile(new URL(`../public/data/politics/${folder}counties.json`, import.meta.url)));
     assert.equal(Object.keys(shard.records).length, 22);

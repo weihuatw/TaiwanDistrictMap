@@ -248,7 +248,7 @@ export function createRegionLayer(map: MapLibreMap, options: RegionLayerOptions)
         'line-width': ['interpolate', ['linear'], ['zoom'], 5, 5, 10, 6, 15, 7],
       } }, beforeEmphasis);
       map.addLayer({ id: 'emphasis-line', type: 'line', source: 'emphasis', paint: {
-        'line-color': options.emphasisColor ?? '#174a7e', 'line-opacity': 1,
+        'line-color': ['to-color', ['get', 'color'], options.emphasisColor ?? '#174a7e'], 'line-opacity': 1,
         'line-width': ['interpolate', ['linear'], ['zoom'], 5, 2.2, 10, 3, 15, 3.8],
       } }, beforeEmphasis);
     }

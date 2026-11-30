@@ -1,5 +1,6 @@
 import type { RegionLevel, View } from '../../map-core/types';
-import type { PoliticalMode, PoliticalRecord, Candidate } from './types';
+import { POLITICAL_MODES, type Candidate, type PoliticalMode, type PoliticalRecord } from './types.ts';
+
 export const MISSING_COLOR = '#b6b9c0';
 export const TIE_COLOR = '#9b80b6';
 const WHITE = '#ffffff';
@@ -10,9 +11,7 @@ const PARTY_LABEL_BACKGROUNDS: Record<string, string> = {
   '台灣民眾黨': '#51aeb4',
 };
 export function availableModes(level: RegionLevel): PoliticalMode[] {
-  if (level === 'county') return ['officials', 'mayor', 'president'];
-  if (level === 'town') return ['mayor', 'president'];
-  return ['officials', 'mayor', 'president'];
+  return POLITICAL_MODES.filter(mode => level !== 'town' || mode !== 'officials');
 }
 export function defaultMode(level: View['level']): PoliticalMode { return level === 'town' ? 'mayor' : 'officials'; }
 export function modeForLevel(level: RegionLevel, preferred: PoliticalMode | null, saved?: PoliticalMode): PoliticalMode {
@@ -21,7 +20,7 @@ export function modeForLevel(level: RegionLevel, preferred: PoliticalMode | null
   if (saved && available.includes(saved)) return saved;
   return defaultMode(level);
 }
-export function winners(candidates: Candidate[]) {
+export function winners<T extends Pick<Candidate, 'votes'>>(candidates: readonly T[]) {
   const highest = Math.max(...candidates.map(c => c.votes));
   return highest > 0 ? candidates.filter(c => c.votes === highest) : [];
 }

@@ -10,7 +10,7 @@ export interface RegionProperties {
 }
 export type Region = Feature<Polygon | MultiPolygon, RegionProperties>;
 export type Regions = FeatureCollection<Polygon | MultiPolygon, RegionProperties>;
-export type RegionOutline = FeatureCollection<MultiLineString, { code: string }>;
+export type RegionOutline = FeatureCollection<MultiLineString, { code: string; color?: string }>;
 export interface Camera { center: [number, number]; zoom: number; bearing: number; pitch: number }
 export interface View { level: ViewLevel; path: Region[]; data: Regions; camera: Camera | null; selected: Region | null }
 export interface ContextRegion { region: Region; parentIndex: number }

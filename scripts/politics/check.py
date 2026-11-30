@@ -3,6 +3,7 @@ import collections
 import json
 from pathlib import Path
 import re
+from build import election_mode
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'public/data/politics'
 
@@ -13,9 +14,13 @@ def check():
     assert manifest['schemaVersion'] == report['schemaVersion'] == 1
     assert manifest['snapshot'] == report['snapshot']
     geometry = {r['properties']['code']: r['properties'] for f in [ROOT / 'public/data/counties.geojson', *sorted((ROOT / 'public/data/towns').glob('*.geojson')), *sorted((ROOT / 'public/data/villages').glob('*.geojson'))] for r in read(f)['features']}
+    assert set(manifest['paths']) == {'officials', 'mayor', 'mayor-2026', 'president'}
+    assert manifest['paths']['mayor-2026'] == 'mayor/2026/'
+    assert {entry['id'] for entry in manifest['elections']} == report['elections'].keys()
+    election_dates = {entry['id']: entry['date'] for entry in manifest['elections']}
     all_records = {}
     for mode, folder in manifest['paths'].items():
-        assert re.fullmatch(r'(officials/\d{4}-\d{2}-\d{2}|mayor/2022|president/2024)/', folder)
+        assert re.fullmatch(r'(officials/\d{4}-\d{2}-\d{2}|mayor/(2022|2026)|president/2024)/', folder)
         records = {}
         files = [OUT / folder / 'counties.json']
         files += [OUT / folder / f'towns/{g["code"]}.json' for g in geometry.values() if g['level'] == 'county']
@@ -35,7 +40,9 @@ def check():
                     assert r['verifiedAt'] == manifest['snapshot'] and r['sourceUrl'].startswith('https://')
                     assert r['name'] is None or isinstance(r['name'], str)
                     assert r['party'] is None or isinstance(r['party'], str)
-                else:validate_votes(r)
+                else:
+                    validate_votes(r)
+                    assert election_mode(r['electionId']) == mode and election_dates[r['electionId']] == r['date']
                 records[code] = r
         all_records[mode] = records
         cov = manifest['coverage'][mode]
@@ -53,12 +60,14 @@ def check():
     assert all_records['officials']['09020']['party'] == '台灣民眾黨'
     assert all_records['mayor']['10020']['date'] == '2022-12-18'
     assert all_records['president']['10020']['date'] == '2024-01-13'
+    mayors_2026 = all_records['mayor-2026'].values()
+    assert sum(r['electors'] for r in mayors_2026 if r['level'] == 'county') == 19_576_028
     total_president = collections.Counter()
     for r in all_records['president'].values():
         if r['level'] == 'county':total_president.update({c['number']:c['votes'] for c in r['candidates']})
     assert total_president == {1:3690466, 2:5586019, 3:4671021}, 'presidential partners must not be double counted'
     for eid, audit in report['elections'].items():
-        mode = 'president' if eid.startswith('president') else 'mayor'
+        mode = election_mode(eid)
         source = collections.defaultdict(dict)
         for r in all_records[mode].values():
             if r['electionId'] == eid:source[r['level']][r['cecKey']] = r
@@ -73,6 +82,7 @@ def check():
                 bits = key.split('_')
                 parent = '_'.join(bits[:3] + ([bits[3],'0000'] if parent_level == 'town' else ['000','0000']))
                 groups[parent].append(r)
+            assert groups.keys() == source[parent_level].keys(), (eid, parent_level)
             for key, children in groups.items():
                 parent = source[parent_level][key]
                 for metric in ['validVotes','invalidVotes','electors']:

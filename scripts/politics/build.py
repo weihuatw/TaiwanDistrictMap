@@ -61,11 +61,18 @@ def candidate_rows(source):
             result[key].append(candidate)
     return result
 
+def election_mode(election_id):
+    if election_id.startswith('president'):
+        return 'president'
+    return 'mayor-2026' if election_id.endswith('-2026') else 'mayor'
+
 def main():
     import xlrd
     sources = read(ROOT / 'data/politics/sources.json')
     snapshot = sources['snapshot']
-    for source in sources['downloads']:
+    mayor_2026 = read(ROOT / 'data/politics/mayor-2026-sources.json')
+    elections = sources['elections'] + mayor_2026['elections']
+    for source in sources['downloads'] + mayor_2026['downloads']:
         assert hashlib.sha256((RAW / source['file']).read_bytes()).hexdigest() == source['sha256'], source['file']
     aliases = read(ROOT / 'data/politics/aliases.json')['villageNames']
     geometry = {}
@@ -76,11 +83,11 @@ def main():
     villages = {(normal(g['countyName']), normal(g['townName']), normal(g['name'])): g for g in geometry.values() if g['level'] == 'village' and not g['unassigned']}
     assert len(villages) == sum(g['level'] == 'village' and not g['unassigned'] for g in geometry.values())
     report = {'schemaVersion': 1, 'snapshot': snapshot, 'normalization': 'NFKC、移除空白、台／臺；村里字形另列明確別名，不模糊比對', 'elections': {}, 'officials': {}, 'unassignedBoundaries': sum(g['unassigned'] for g in geometry.values())}
-    results = {'mayor': {}, 'president': {}, 'officials': {}}
+    results = {'mayor': {}, 'mayor-2026': {}, 'president': {}, 'officials': {}}
     aggregates = {}
-    for election in sources['elections']:
+    for election in elections:
         eid, date = election['id'], election['date']
-        mode = 'president' if eid.startswith('president') else 'mayor'
+        mode = election_mode(eid)
         cp = rows(read(RAW / eid / 'profiles-C.json'))
         county_map = {(r['prv_code'], r['city_code']): counties[normal(r['area_name'])] for r in cp}
         parts = [('county', RAW / eid / 'tickets-C.json', RAW / eid / 'profiles-C.json')]
@@ -187,9 +194,11 @@ def main():
     colors = {r['party_name']: '#' + r['color_code'] for r in read(RAW / 'party-colors.json')}
     colors.update(read(ROOT / 'data/politics/colors.json')['colors'])
     # Output each mode independently and shard at the same granularity as geometry.
+    paths = {'officials': f'officials/{snapshot}/', 'mayor': 'mayor/2022/',
+             'mayor-2026': 'mayor/2026/', 'president': 'president/2024/'}
     for mode, records in results.items():
-        version = snapshot if mode == 'officials' else '2024' if mode == 'president' else '2022'
-        target = OUT / mode / version
+        version = paths[mode].split('/')[1]
+        target = OUT / paths[mode]
         if target.exists():shutil.rmtree(target)
         groups = {'counties.json': ('county', None, {})}
         for g in geometry.values():
@@ -201,7 +210,7 @@ def main():
             groups[file][2][code] = r
         for file, (level, parent, part) in groups.items():
             write(target / file, {'schemaVersion': 1, 'mode': mode, 'version': version, 'level': level, 'parentCode': parent, 'records': part})
-    manifest = {'schemaVersion': 1, 'snapshot': snapshot, 'paths': {mode: f'{mode}/{snapshot if mode == "officials" else "2024" if mode == "president" else "2022"}/' for mode in results}, 'elections': sources['elections'], 'colors': colors, 'coverage': {mode: {k: v for k, v in coverage.items() if k not in ['missingNamedBoundaries', 'counties']} for mode, coverage in report['coverage'].items()}, 'officialCounts': report['officials']['mappedCounts'], 'sources': [{'title': '中選會選舉資料庫', 'url': 'https://db.cec.gov.tw/ElecTable'}, {'title': '內政部地方公職人員本屆名錄', 'url': 'https://www.moi.gov.tw/LocalOfficial.aspx?n=577&TYP=KND0007'}], 'notes': ['首長／村里長名錄與歷史參選推薦政黨獨立；名錄可能延遲，非即時黨籍系統。', '行政區色彩取原始候選人票數最高者的參選推薦政黨；無黨籍候選人逐人比較，並列不硬選勝者。', '歷史村里無法對應現行界線時不分攤；未編定範圍沒有政治統計。', '投票率以中選會選舉人數計算，不使用戶籍人口。', '政黨色彩採網站辨識配色，參考中選會設定，非官方標準色；未知、並列、鄰區以圖例區分。']}
+    manifest = {'schemaVersion': 1, 'snapshot': snapshot, 'paths': paths, 'elections': elections, 'colors': colors, 'coverage': {mode: {k: v for k, v in coverage.items() if k not in ['missingNamedBoundaries', 'counties']} for mode, coverage in report['coverage'].items()}, 'officialCounts': report['officials']['mappedCounts'], 'sources': [{'title': '中選會選舉資料庫', 'url': 'https://db.cec.gov.tw/ElecTable'}, {'title': '內政部地方公職人員本屆名錄', 'url': 'https://www.moi.gov.tw/LocalOfficial.aspx?n=577&TYP=KND0007'}], 'notes': ['首長／村里長名錄與歷史參選推薦政黨獨立；名錄可能延遲，非即時黨籍系統。', '行政區色彩取原始候選人票數最高者的參選推薦政黨；無黨籍候選人逐人比較，並列不硬選勝者。', '歷史村里無法對應現行界線時不分攤；未編定範圍沒有政治統計。', '投票率以中選會選舉人數計算，不使用戶籍人口。', '政黨色彩採網站辨識配色，參考中選會設定，非官方標準色；未知、並列、鄰區以圖例區分。']}
     write(OUT / 'manifest.json', manifest)
     write(OUT / 'join-report.json', report)
     print('coverage', manifest['coverage'], 'officials', manifest['officialCounts'])

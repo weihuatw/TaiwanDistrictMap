@@ -1,5 +1,9 @@
 import type { RegionLevel } from '../../map-core/types';
-export type PoliticalMode = 'officials' | 'mayor' | 'president';
+export const POLITICAL_MODES = ['officials', 'mayor-2026', 'mayor', 'president'] as const;
+export type PoliticalMode = typeof POLITICAL_MODES[number];
+export function isPoliticalMode(value: string | null): value is PoliticalMode {
+  return POLITICAL_MODES.some(mode => mode === value);
+}
 export interface Candidate { id: string; number: number; name: string; sourceName?: string; party: string; votes: number }
 export interface ElectionRecord {
   code: string; name: string; level: RegionLevel; countyCode: string; townCode?: string | null;

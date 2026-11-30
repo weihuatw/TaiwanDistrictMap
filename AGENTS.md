@@ -267,6 +267,8 @@ npm run school:check
 
 ## 政治資料
 
+- `2026 縣市長得票` 使用 `mode=mayor-2026`，讀取中選會選舉資料庫正式統計，涵蓋 22 縣市、368 鄉鎮市區與 7,762 個具名村里。連江縣 18 村由中選會合併列示，個別村顯示斜紋。`politics:2026:fetch` 下載，`politics:build` 生成分片，`politics:check` 驗證。詳見 `docs/politics.md`。
+
 `politics.html` 已發布；詳見 `docs/politics.md`。
 
 - 官方首長／村里長名錄與歷史參選推薦政黨獨立，不能以中選會歷史 `is_current` 當現任。內政部 ODS 匯出實際是 XLS，而且含歷屆；只選本屆、衝突留白，公開資料不含聯絡資訊。

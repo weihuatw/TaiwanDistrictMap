@@ -1,14 +1,20 @@
 # 政治地圖
 
-`politics.html` 已發布。全臺下拉選單提供「各縣市首長黨籍」、「2022 縣市長得票」與「2024 總統得票」；選取的模式跨縣市、行政區、村里及返回全臺時維持。全臺選舉模式按各縣市分別著色並列出領先政黨分布，不彙成全臺單一勝選黨。
+政治主題可由 `#/politics` 或相容入口 `politics.html` 開啟。選取的模式跨縣市、行政區、村里及返回全臺時維持。歷史選舉模式按各縣市分別著色並列出領先政黨分布。
+
+## 2026 縣市長正式得票
+
+- 選擇「2026 縣市長得票」，或開啟 `#/politics?mode=mayor-2026`。使用中選會選舉資料庫 2026-11-28 的正式 `tickets` 與 `profiles`，包含[直轄市長](https://db.cec.gov.tw/ElecTable/Election?type=Mayor)與[縣市長](https://db.cec.gov.tw/ElecTable/Election?type=CountyMayor)兩類選舉。縣市、鄉鎮市區及村里依各範圍最高票候選人的推薦政黨著色，提供候選人得票、有效票、無效票、選舉人數與投票率。
+- 已對照 22 縣市、368 鄉鎮市區、7,762／7,780 個具名村里。連江縣 18 村的票數由中選會合併為 7 筆，個別村顯示斜紋，合併票計入鄉、縣總數。屏東縣瑪家鄉三和村有票數，主圖層沒有該村界線，原始票數保留在對照報告並納入上層總數。
+- `npm run politics:2026:fetch` 下載兩類選舉並記錄原始網址與 SHA-256 於 `data/politics/mayor-2026-sources.json`。`npm run politics:build` 沿用政治資料管線，逐層核對各候選人、有效票、無效票與選舉人數後產生分片。`npm run politics:check` 會以公開檔重驗加總，並與[中選會公告的全國縣市長選舉人數](https://web.cec.gov.tw/central/article/66267)核對。
 
 ## 顯示與語意
 
 | 檢視 | 預設 | 可切換 |
 | --- | --- | --- |
 | 全臺、縣市圖形 | 縣市首長黨籍；可切換各縣市的縣市長／總統最高票政黨 | 依各縣市選舉結果上色，不彙成全臺單一總票數 |
-| 一個縣市、鄉鎮市區圖形 | 2022 縣市長得票 | 2024 總統得票 |
-| 一個行政區、村里圖形 | 本屆村里長名錄黨籍 | 2022 縣市長／2024 總統得票 |
+| 一個縣市、鄉鎮市區圖形 | 2022 縣市長得票 | 2026 縣市長／2024 總統得票 |
+| 一個行政區、村里圖形 | 本屆村里長名錄黨籍 | 2026／2022 縣市長、2024 總統得票 |
 | 選取村里 | 保留村里概覽模式 | 同上，展開人員或全部候選人明細 |
 
 明確選取的模式會在所有支援它的層級沿用；若該層沒有此模式，使用該層已記錄模式或預設值。返回會恢復先前視角；切換模式保留相機。政治資料與人口接在同一資訊面板，均可收折。人口使用共用 `PopulationRepository`，不下載單一年齡分片。
@@ -72,6 +78,7 @@ python3 -m venv .venv-politics
 .venv-politics/bin/pip install -r scripts/politics/requirements.txt
 export POLITICS_PYTHON="$PWD/.venv-politics/bin/python"
 npm run politics:fetch
+npm run politics:2026:fetch
 npm run politics:build
 npm run politics:check
 ```
@@ -89,10 +96,11 @@ public/data/politics/manifest.json
 public/data/politics/join-report.json
 public/data/politics/officials/2026-10-08/{counties.json,towns/{county}.json,villages/{town}.json}
 public/data/politics/mayor/2022/{counties.json,towns/{county}.json,villages/{town}.json}
+public/data/politics/mayor/2026/{counties.json,towns/{county}.json,villages/{town}.json}
 public/data/politics/president/2024/{counties.json,towns/{county}.json,villages/{town}.json}
 ```
 
-`PoliticsRepository` 的 `manifest()`、`load(mode, boundaryFile)`、`get(mode, code)` 主題資料與幾何獨立；各模式成功請求快取，失敗與格式錯誤移出快取，20 秒逾時。同一層載入三種行政區分片，模式切換立即生效，避免舊請求改寫模式。每個分片完整驗證後才提交 records。共用 RegionNavigator 控制更新序號、相機預覽、取消、重試與歷史；清理後晚到請求不得更新畫面。
+`PoliticsRepository` 的 `manifest()`、`load(mode, boundaryFile)`、`get(mode, code)` 主題資料與幾何獨立；各模式成功請求快取，失敗與格式錯誤移出快取，20 秒逾時。同一層載入四種模式的行政區分片，模式切換立即生效，避免舊請求改寫模式。每個分片完整驗證後才提交 records。共用 RegionNavigator 控制更新序號、相機預覽、取消、重試與歷史；清理後晚到請求不得更新畫面。
 
 ## 本機驗證
 

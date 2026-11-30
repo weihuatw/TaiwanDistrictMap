@@ -1,4 +1,10 @@
-import type { PoliticalManifest, PoliticalMode, PoliticalPart, PoliticalRecord } from './types';
+import { POLITICAL_MODES, type PoliticalManifest, type PoliticalMode, type PoliticalPart, type PoliticalRecord } from './types.ts';
+
+const ELECTION_IDS = {
+  'mayor-2026': ['municipal-2026', 'county-2026'],
+  mayor: ['municipal-2022', 'county-2022', 'chiayi-2022'],
+  president: ['president-2024'],
+};
 
 export function politicalPath(file: string) {
   if (!/^(counties\.geojson|towns\/\d{5}\.geojson|villages\/\d{8}\.geojson)$/.test(file)) throw new Error('Invalid politics boundary path');
@@ -13,7 +19,7 @@ export function validatePart(data: PoliticalPart, mode: PoliticalMode, file: str
     if (mode === 'officials') {
       if (!('verifiedAt' in r) || !/^\d{4}-\d{2}-\d{2}$/.test(r.verifiedAt) || r.name !== null && typeof r.name !== 'string' || r.party !== null && typeof r.party !== 'string' || !['registry', 'acting', 'in-office', 'conflicting-roster'].includes(r.status)) throw new Error('Invalid official record');
     } else {
-      if (!('candidates' in r) || !Array.isArray(r.candidates) || !r.candidates.length || !/^\d{4}-\d{2}-\d{2}$/.test(r.date) || !(mode === 'president' ? r.electionId === 'president-2024' : ['municipal-2022', 'county-2022', 'chiayi-2022'].includes(r.electionId)) || !['validVotes', 'invalidVotes', 'electors'].every(k => Number.isSafeInteger(r[k as keyof typeof r]) && Number(r[k as keyof typeof r]) >= 0)) throw new Error('Invalid election record');
+      if (!('candidates' in r) || !Array.isArray(r.candidates) || !r.candidates.length || !/^\d{4}-\d{2}-\d{2}$/.test(r.date) || !ELECTION_IDS[mode].includes(r.electionId) || mode === 'mayor-2026' && r.date !== '2026-11-28' || !['validVotes', 'invalidVotes', 'electors'].every(k => Number.isSafeInteger(r[k as keyof typeof r]) && Number(r[k as keyof typeof r]) >= 0)) throw new Error('Invalid election record');
       const numbers = new Set<number>();
       for (const c of r.candidates) {
         if (typeof c.id !== 'string' || typeof c.name !== 'string' || typeof c.party !== 'string' || !Number.isSafeInteger(c.number) || c.number < 1 || numbers.has(c.number) || !Number.isSafeInteger(c.votes) || c.votes < 0) throw new Error('Invalid candidate');
@@ -41,8 +47,12 @@ export class PoliticsRepository {
       if (!response.ok) throw new Error('Politics manifest unavailable');
       const data: PoliticalManifest = await response.json();
       if (data.schemaVersion !== 1 || !/^\d{4}-\d{2}-\d{2}$/.test(data.snapshot) || !data.colors || !data.coverage || !Array.isArray(data.sources) || !Array.isArray(data.notes)) throw new Error('Invalid politics manifest');
-      for (const mode of ['officials', 'mayor', 'president'] as const) {
-        if (!new RegExp(`^${mode}/(?:\\d{4}|\\d{4}-\\d{2}-\\d{2})/$`).test(data.paths?.[mode] ?? '') || !Number.isSafeInteger(data.coverage[mode]?.mappedVillages)) throw new Error('Invalid politics manifest paths');
+      const expectedPaths = {
+        officials: `officials/${data.snapshot}/`, 'mayor-2026': 'mayor/2026/',
+        mayor: 'mayor/2022/', president: 'president/2024/',
+      };
+      for (const mode of POLITICAL_MODES) {
+        if (data.paths?.[mode] !== expectedPaths[mode] || !Number.isSafeInteger(data.coverage[mode]?.mappedVillages)) throw new Error('Invalid politics manifest paths');
       }
       if (!Object.values(data.colors).every(color => /^#[0-9a-f]{6}$/i.test(color))) throw new Error('Invalid party colors');
       return data;

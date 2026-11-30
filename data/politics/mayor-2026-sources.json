@@ -1,0 +1,755 @@
+{
+  "schemaVersion": 1,
+  "elections": [
+    {
+      "id": "municipal-2026",
+      "subject": "C1",
+      "theme": "30c6d409ffd4adbb8c006ce93b1527a1",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "county-2026",
+      "subject": "C2",
+      "theme": "a6c6cd25c412b6f615fd67cf86a33ca1",
+      "date": "2026-11-28"
+    }
+  ],
+  "downloads": [
+    {
+      "file": "municipal-2026/tickets-C.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/C/00_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "863563f2a183081443ba301b59045ee7435473d9b4a3c28dde721d1ce03bc5af",
+      "bytes": 11857
+    },
+    {
+      "file": "municipal-2026/profiles-C.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/C/00_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "e5b8ef7eb5e2cc4ca10d428c7c603234f75e128c2a57bab89c65cdb4dd9e183a",
+      "bytes": 3420
+    },
+    {
+      "file": "municipal-2026/tickets-D-63_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/63_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "e8c9fed5ae2f2362cb7996887b73bd5999026a8817766d20618878803de902f0",
+      "bytes": 36977
+    },
+    {
+      "file": "municipal-2026/tickets-L-63_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/63_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "0fc48b027539383da8784e728a4302dd663c2410915ef8efaa09f243433cfb13",
+      "bytes": 1400335
+    },
+    {
+      "file": "municipal-2026/profiles-D-63_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/63_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "053010c3c578d6dd10dcccc86f259803b7cb62257bc628e76230bbc7c4a08348",
+      "bytes": 6749
+    },
+    {
+      "file": "municipal-2026/profiles-L-63_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/63_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "8e919e8ada54f8104d25792a909817c3bc3cf40c5d58fc64e307374909db6b3c",
+      "bytes": 249617
+    },
+    {
+      "file": "municipal-2026/tickets-D-64_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/64_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "6437a17c3867b2dd0302e5f676ce4283aab7821d35c032550b8a051803330543",
+      "bytes": 97575
+    },
+    {
+      "file": "municipal-2026/tickets-L-64_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/64_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "dcc0e58afba5b492d865674985d550af54cbb409eceef90dc587189b3a1a2ebd",
+      "bytes": 2287703
+    },
+    {
+      "file": "municipal-2026/profiles-D-64_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/64_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "8971c23342f5262b4a5a0c6a1e6c06d0b5db2d8c45e42719e5c9233b84816c00",
+      "bytes": 21136
+    },
+    {
+      "file": "municipal-2026/profiles-L-64_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/64_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "54f40ab4a972a1c3b81b9904de7d4f9b0fa5c4fa1fa4cdf7da37a52d7e24732e",
+      "bytes": 487444
+    },
+    {
+      "file": "municipal-2026/tickets-D-65_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/65_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "5f6c2cff90c918b59688d59e2c394e52d3e560a38198297067e5a90ac2a95a71",
+      "bytes": 44710
+    },
+    {
+      "file": "municipal-2026/tickets-L-65_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/65_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "d797664a113fac362063f98d29bd1cb62cb568e137b10f9d26ef233ffa52658a",
+      "bytes": 1597746
+    },
+    {
+      "file": "municipal-2026/profiles-D-65_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/65_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "2d881edcfa316b4f124ef55b89239c6d8b992388fa7e594a847e50aa14eab060",
+      "bytes": 16186
+    },
+    {
+      "file": "municipal-2026/profiles-L-65_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/65_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "1d101d73f49416e3884e4fc955ca16332befc36d58a1ba468be966625fafbf81",
+      "bytes": 568082
+    },
+    {
+      "file": "municipal-2026/tickets-D-66_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/66_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "4ea9757f276969acf6b198640576cd5fd476c73087b742ffdab18994b4862c8d",
+      "bytes": 44384
+    },
+    {
+      "file": "municipal-2026/tickets-L-66_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/66_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "19d0b7dd130833099af7792abd29a12a1daae602fd49fabdc9acdcba9a04e0b2",
+      "bytes": 955386
+    },
+    {
+      "file": "municipal-2026/profiles-D-66_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/66_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "acde88612615e5d20802e594f425ede12646c18dfdceab2c0650352614804fed",
+      "bytes": 16175
+    },
+    {
+      "file": "municipal-2026/profiles-L-66_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/66_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "44782c1a5f8068780a3df985947ef8249cadcfa31c8d133646ea9a6b96a1a168",
+      "bytes": 342140
+    },
+    {
+      "file": "municipal-2026/tickets-D-67_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/67_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "b015aa7da5e60c56cce9b76f2d2fbc5f4578767de767fb46783051887c3ce565",
+      "bytes": 76277
+    },
+    {
+      "file": "municipal-2026/tickets-L-67_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/67_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "b02a5a3989bef31c5bb74fd0ddc4b3a2ddc7093ddbca9bfc4a5099b539758623",
+      "bytes": 1338171
+    },
+    {
+      "file": "municipal-2026/profiles-D-67_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/67_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "da75394783488fed05f2793bd5ba88a05ab22260d0573193f4d5f1f93c1da66e",
+      "bytes": 20558
+    },
+    {
+      "file": "municipal-2026/profiles-L-67_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/67_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "4e1168c8a9f9e35a2843422eb36d3054b20b712da4344cb6fd941cc2618fceb5",
+      "bytes": 355031
+    },
+    {
+      "file": "municipal-2026/tickets-D-68_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/68_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "3a6fe1bc20c4051c96f6ee7f28272bc1760792e6a74f2c8e4cb8879ea3b47929",
+      "bytes": 13270
+    },
+    {
+      "file": "municipal-2026/tickets-L-68_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/68_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "7e4b6d7422631d5235dbbf38df71f5c354422694b7d3de01de34310cd13c9848",
+      "bytes": 537740
+    },
+    {
+      "file": "municipal-2026/profiles-D-68_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/D/68_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "b03df9459d3fecbd564cc431e94c20eab0bbf7623e2cff9774c8d74dce54077c",
+      "bytes": 7274
+    },
+    {
+      "file": "municipal-2026/profiles-L-68_000.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C1/00/30c6d409ffd4adbb8c006ce93b1527a1/L/68_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "5a54f4105b183129810f7a9b9e6af23331fc6cf4a731879c92f5d313db1b8440",
+      "bytes": 288878
+    },
+    {
+      "file": "county-2026/tickets-C.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/C/00_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "518a08b8223a3605cc31073d6b8d595f73c30db43c07bf6de9a5db13df0c36e6",
+      "bytes": 30056
+    },
+    {
+      "file": "county-2026/profiles-C.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/C/00_000_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "ba00f5c1b5a6ab61fd0fed68038929b8a2a670170308158ee86811732399204f",
+      "bytes": 8994
+    },
+    {
+      "file": "county-2026/tickets-D-09_007.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/09_007_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "98c51c68f2d528af9891600e51c65fa24142a9e23602d1cc321c72b898fe5ff8",
+      "bytes": 4150
+    },
+    {
+      "file": "county-2026/tickets-L-09_007.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/09_007_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "68af0aafe9289d17317c540f47c94e31eb451a3f60d79383162d1fc5a38d3c9f",
+      "bytes": 11699
+    },
+    {
+      "file": "county-2026/profiles-D-09_007.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/09_007_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "513fd53b1d23c577f1d833c423657f5d87b8c373dd0df7dfbb9202792a53d757",
+      "bytes": 2226
+    },
+    {
+      "file": "county-2026/profiles-L-09_007.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/09_007_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "161a4b323cb22634c13b1af1d5c94d05c5fe5ed05aff5f446eddaa29b12d9302",
+      "bytes": 6204
+    },
+    {
+      "file": "county-2026/tickets-D-09_020.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/09_020_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "5c960bcd529c669b7786c219f83d1e273e44b5bb1eac85c24c596e0c1e0d47af",
+      "bytes": 21913
+    },
+    {
+      "file": "county-2026/tickets-L-09_020.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/09_020_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "6af1be8890aa9c2bc732515af0bda4e614b655cc46de654716e3cccacb8a59c4",
+      "bytes": 134947
+    },
+    {
+      "file": "county-2026/profiles-D-09_020.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/09_020_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "49d0abed9f9f20a37650e9a57853a98d3f3355983056cc72541867998df15b2a",
+      "bytes": 3349
+    },
+    {
+      "file": "county-2026/profiles-L-09_020.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/09_020_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "409fd7104d5bcf43d7dbd3a977783aba9eea6c85538dc85e5f429a2da4ef07f4",
+      "bytes": 20334
+    },
+    {
+      "file": "county-2026/tickets-D-10_002.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_002_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "ceaab27148ed3f498e10f697ef967efb1b14ff481bf54e6ee13c3a3813c7e1c1",
+      "bytes": 31101
+    },
+    {
+      "file": "county-2026/tickets-L-10_002.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_002_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "925047933756be54a2d0a3e604009a40af384e53a874d1350a06e0e8619f6603",
+      "bytes": 612486
+    },
+    {
+      "file": "county-2026/profiles-D-10_002.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_002_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "c6e36a7ecfc4a8d3f8ebf6d512e21cedc8a62796558da25f3189055f750aa743",
+      "bytes": 6684
+    },
+    {
+      "file": "county-2026/profiles-L-10_002.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_002_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "e26ab39d6b4e07b930f2a1d2b3f71a0df00c26b24edc5c25d417d4e1cb40c2f0",
+      "bytes": 129265
+    },
+    {
+      "file": "county-2026/tickets-D-10_004.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_004_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "4dd50bfca589717f65850666a5f7c7ef26ce730301db025da716c96fde3ad77c",
+      "bytes": 20049
+    },
+    {
+      "file": "county-2026/tickets-L-10_004.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_004_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "d226b1a967e4662543aa0b2f633a8686a9b1081df2be33f815dcf873278a08e7",
+      "bytes": 296943
+    },
+    {
+      "file": "county-2026/profiles-D-10_004.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_004_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "e9a31ed16ce5e15eae4df038b24a9fd7dba7187c01eac30715ca3556476947c8",
+      "bytes": 7241
+    },
+    {
+      "file": "county-2026/profiles-L-10_004.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_004_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "3125136fb79df4171c69311248e9a8a31e62d414d143ba3fb836d4f7317a1d10",
+      "bytes": 105565
+    },
+    {
+      "file": "county-2026/tickets-D-10_005.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_005_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "a12f8cfac1d2633039fbed5c56b74bdb35a13d8be031a796e38e5ee8b3212c9b",
+      "bytes": 18334
+    },
+    {
+      "file": "county-2026/tickets-L-10_005.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_005_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "e00fb0a1e35f1e13a8cf22c5f5d41aef8fbb85b552053e2142678754a7b0237a",
+      "bytes": 281564
+    },
+    {
+      "file": "county-2026/profiles-D-10_005.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_005_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "b15b3bdf32b179b03823639948b5336c89737504ea99f617acb7b478bbf1b9e5",
+      "bytes": 9995
+    },
+    {
+      "file": "county-2026/profiles-L-10_005.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_005_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "eeeca37df288e75216ee83a7e382fd68bfb501af74067e43b246159ddb0e9b2d",
+      "bytes": 151138
+    },
+    {
+      "file": "county-2026/tickets-D-10_007.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_007_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "bcb8cab427abf3f32ef4d2a6c7194c5cdaf6d41817a96e0062a2e04fac4641ac",
+      "bytes": 53704
+    },
+    {
+      "file": "county-2026/tickets-L-10_007.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_007_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "5b09c1dbe933165ec66dded7d8ff5ee9f1e8b9e628003cb8d1f870e5a74908e7",
+      "bytes": 1217610
+    },
+    {
+      "file": "county-2026/profiles-D-10_007.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_007_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "821af92b14b0cfda21ddb3794ccf87a0f787e61693c407585145f9113950cd7c",
+      "bytes": 14478
+    },
+    {
+      "file": "county-2026/profiles-L-10_007.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_007_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "d75f609174099b131c0c99ea2a231a78490785cfd1e2449dbd71431e57dd3fc7",
+      "bytes": 322372
+    },
+    {
+      "file": "county-2026/tickets-D-10_008.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_008_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "1053e803b14614a9afaf470086e94975c3258c7bb33e1705b6866f8456907337",
+      "bytes": 13251
+    },
+    {
+      "file": "county-2026/tickets-L-10_008.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_008_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "10fb138c2345a35d1cf5f59abf2a960cbdd60c75420f9bf6651f352284ab6832",
+      "bytes": 267254
+    },
+    {
+      "file": "county-2026/profiles-D-10_008.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_008_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "f5deade699bd60f954d39eaf784e4da2586008268de73fbce9fcbeaacb5d4add",
+      "bytes": 7234
+    },
+    {
+      "file": "county-2026/profiles-L-10_008.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_008_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "ab5e2a40d93c9e4184a215df01443169d474c0cba88a53bf7d04a9419af078f1",
+      "bytes": 143337
+    },
+    {
+      "file": "county-2026/tickets-D-10_009.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_009_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "cb50c39e11a4291c56687930c1fab08dd9472485d1b37fde3a8a46abafe5554c",
+      "bytes": 41274
+    },
+    {
+      "file": "county-2026/tickets-L-10_009.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_009_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "c8bdd26ee86f8d6045eb1e121090b345436864de44f32dd1b7159e20108e27af",
+      "bytes": 806905
+    },
+    {
+      "file": "county-2026/profiles-D-10_009.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_009_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "0a1ebfb2ba72b6a7eb0b0eb31c4b0ef38aa41c7486cdd8fb56eda15e6b7df9c9",
+      "bytes": 11137
+    },
+    {
+      "file": "county-2026/profiles-L-10_009.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_009_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "1ef10290dcccb24126f39003f81cf2626e1e9c8da3fa654aaf860a66a1d108ed",
+      "bytes": 213709
+    },
+    {
+      "file": "county-2026/tickets-D-10_010.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_010_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "1d4dc98b87b0271d90e06e04e04a3af67400f6e8088fd6585aef776b6ac841f6",
+      "bytes": 18648
+    },
+    {
+      "file": "county-2026/tickets-L-10_010.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_010_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "02dd19dd9f00556dfc63df9d686c2ee0a4a5b352c853d2919b319b83057b98ae",
+      "bytes": 369792
+    },
+    {
+      "file": "county-2026/profiles-D-10_010.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_010_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "cf9c7a3a77fbbdb2ecf1f3cf9b25ef70d8ebbb4d58d2dcee5ddfda01ecfe27dc",
+      "bytes": 10014
+    },
+    {
+      "file": "county-2026/profiles-L-10_010.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_010_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "53e9666491dabf4d661e9e9fe63c525b820b7480dc2f9d67c3c306ec0b7a5bd2",
+      "bytes": 195037
+    },
+    {
+      "file": "county-2026/tickets-D-10_013.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_013_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "a54449d91d901836d4e12e6dac7a09980d12fd6f177e490593b2a9fe8db05047",
+      "bytes": 33599
+    },
+    {
+      "file": "county-2026/tickets-L-10_013.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_013_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "aab8f40227a2a6fbcd566b25214bad93d8ae0a8abb1e02dacb1aebab9628c884",
+      "bytes": 450402
+    },
+    {
+      "file": "county-2026/profiles-D-10_013.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_013_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "d45ac2eea4e8b8ca48e0571a6f263e847aee37bcf6371f76b0837436da3ed3de",
+      "bytes": 18300
+    },
+    {
+      "file": "county-2026/profiles-L-10_013.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_013_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "123bace67430847f83fa98aeb4005adb2f97c63de1e669bca32eaba16aca8f8e",
+      "bytes": 241823
+    },
+    {
+      "file": "county-2026/tickets-D-10_014.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_014_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "9e2e4860f89b6354eb0af49a59b0736f0573e96af971c53496bb8d0d2c7e5bae",
+      "bytes": 33002
+    },
+    {
+      "file": "county-2026/tickets-L-10_014.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_014_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "75855d75a247d53c42b65e92c6a58a1d6f42a937928326047d488867ac6fde2b",
+      "bytes": 286309
+    },
+    {
+      "file": "county-2026/profiles-D-10_014.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_014_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "90020a97b11a78cce5598da6d51761c71f40c4159fa4509c76d2b81c6b686d43",
+      "bytes": 8857
+    },
+    {
+      "file": "county-2026/profiles-L-10_014.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_014_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "acd69f66bdc0da0d486df9d6392becd7c75489b7b3b2a1c49102d893d3cdccd1",
+      "bytes": 75970
+    },
+    {
+      "file": "county-2026/tickets-D-10_015.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_015_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "2ed2d0ad78743472db8bb3379109110078650c12da04d750bff3d9f85f782930",
+      "bytes": 26784
+    },
+    {
+      "file": "county-2026/tickets-L-10_015.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_015_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "b98198e350ecba7c8a2b708b14199aae6beb1a8244addf1ffd846116a2db1416",
+      "bytes": 365916
+    },
+    {
+      "file": "county-2026/profiles-D-10_015.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_015_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "d2d67730824e98d1bd489528476fd0c00718cf7e78c9bbce60e353c450ee2ced",
+      "bytes": 7219
+    },
+    {
+      "file": "county-2026/profiles-L-10_015.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_015_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "30bf771f3b48b50d6829e1f9bf68bfe1c4d0eb811b1dec7ace19c527bdc4e001",
+      "bytes": 97068
+    },
+    {
+      "file": "county-2026/tickets-D-10_016.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_016_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "2c3c47a940fe26d19253efb7a47111b31da262c8ac8982e684846643929c98d6",
+      "bytes": 18597
+    },
+    {
+      "file": "county-2026/tickets-L-10_016.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_016_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "a32dcdf5cb65de59fefab2092897826dca7189704186a3107c459cae5ed15758",
+      "bytes": 296650
+    },
+    {
+      "file": "county-2026/profiles-D-10_016.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_016_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "564f14d01ea7e2688234821299ef130fda25e56ae52fb9874a0adc82cd9ad8b0",
+      "bytes": 3346
+    },
+    {
+      "file": "county-2026/profiles-L-10_016.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_016_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "d1273d6b20c35bc578509bbc412d80ec11c749bc3c503655f09e8a9f108dba1a",
+      "bytes": 52341
+    },
+    {
+      "file": "county-2026/tickets-D-10_017.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_017_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "ffb7c6ac83db4feb6c0fcba8bad96160c8f03f423b4708723d68655a49d085da",
+      "bytes": 10811
+    },
+    {
+      "file": "county-2026/tickets-L-10_017.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_017_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "2a5f1ecf40bcd371ba8ba160d3eb64992147e1a309c3f9ddd0269861cfca2de3",
+      "bytes": 241422
+    },
+    {
+      "file": "county-2026/profiles-D-10_017.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_017_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "6ee616438446cf9037126ea6bea92db982ca94512bce46c9d63d5f262330986e",
+      "bytes": 3923
+    },
+    {
+      "file": "county-2026/profiles-L-10_017.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_017_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "7255f7f2956cb276566ed70f1f36eb224eb3e8976e503fdf27eda4a259bf942b",
+      "bytes": 85725
+    },
+    {
+      "file": "county-2026/tickets-D-10_018.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_018_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "339b7635ad2d4e27948ccbfee4db7a7bac35e2d9858afb718b3f2c75a420cd04",
+      "bytes": 4683
+    },
+    {
+      "file": "county-2026/tickets-L-10_018.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_018_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "0dff96ba3f803641882dd4230bb556b8b0de1af777ef0ca4765276ccf8e1777f",
+      "bytes": 189717
+    },
+    {
+      "file": "county-2026/profiles-D-10_018.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_018_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "8a5a72442e72f5f254633d52b4015500b412078dd21aa764606245595920cc49",
+      "bytes": 1695
+    },
+    {
+      "file": "county-2026/profiles-L-10_018.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_018_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "cb55587d1c3c67909f52ff47e137fb009fc0e64e1aa6dbe7db93bdc855748e58",
+      "bytes": 66656
+    },
+    {
+      "file": "county-2026/tickets-D-10_020.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_020_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "a5f6f91f341346c9adc001c5da92bf61340742772397b6ab1a7d57878f13e5b1",
+      "bytes": 5247
+    },
+    {
+      "file": "county-2026/tickets-L-10_020.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/tickets/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_020_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "80f6746756a1ed7192ff9a7b7fd3fbd873605eb93fd390a146bda3bcefb622d4",
+      "bytes": 219964
+    },
+    {
+      "file": "county-2026/profiles-D-10_020.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/D/10_020_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "1d1983f336b7baa27749f1f32e1f104691a4911cb698c6c854e5b0226ad7265b",
+      "bytes": 1135
+    },
+    {
+      "file": "county-2026/profiles-L-10_020.json",
+      "url": "https://db.cec.gov.tw/static/elections/data/profiles/ELC/C2/00/a6c6cd25c412b6f615fd67cf86a33ca1/L/10_020_00_000_0000.json",
+      "method": "GET",
+      "form": null,
+      "sha256": "6bf5cd9ea379ae16d1595d0f4d24a950919260578afcb04d1676385b4048460f",
+      "bytes": 45860
+    }
+  ]
+}
