@@ -1,0 +1,12 @@
+{
+  "name": "taiwan-district-map-smoke",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-09-28",
+  "observability": { "enabled": true, "logs": { "invocation_logs": false }, "traces": { "enabled": true, "head_sampling_rate": 0.01 } },
+  "vars": { "FRONTEND_ORIGIN": "https://weihuatw.github.io" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "taiwan-district-map-smoke",
+    "database_id": "609707f7-1507-4e1f-a759-d529eeab56d3"
+  }]
+}

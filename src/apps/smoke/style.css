@@ -1,0 +1,27 @@
+.smoke-layers, .smoke-form fieldset { border: 0; padding: 0; margin: 10px 0; }
+.smoke-layers legend, .smoke-form legend { font-weight: 650; margin-bottom: 5px; }
+.smoke-layers label { display: inline-flex; gap: 3px; align-items: center; margin-right: 9px; font-size: .9rem; }
+.smoke-legend, .smoke-key { display: flex; align-items: center; gap: 7px; font-size: .84rem; margin: 6px 0; }
+.smoke-legend span { width: 64px; height: 8px; border-radius: 6px; background: linear-gradient(90deg,#ffdb45,#f88425,#c71d27); }
+.smoke-legend small { color: #525b66; }
+.smoke-key i, .smoke-key b { width: 10px; height: 10px; display: inline-block; background: #2e9a61; }
+.smoke-key b { background: #bd1f31; }
+.smoke-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.smoke-page :is(.smoke-actions,.smoke-card) button { border: 1px solid #aab3bc; color: #263449; background: white; border-radius: 9px; padding: 7px 10px; min-height: 36px; cursor: pointer; }
+.smoke-page button[data-s="start"], .smoke-page button[data-s="submit"] { color: white; background: #29394f; border-color: #29394f; }
+.smoke-page button:disabled { opacity: .6; cursor: default; }
+.smoke-status, .smoke-form p, .smoke-card p, .smoke-detail p, .smoke-disclosure { font-size: .85rem; margin: 4px 0; overflow-wrap: anywhere; }
+.smoke-form, .smoke-detail { border-top: 1px solid #d8dee4; padding-top: 10px; margin-top: 8px; }
+.smoke-form h2, .smoke-detail h2 { font-size: 1rem; margin: 0 0 7px; }
+.smoke-card h3 { font-size: .94rem; margin: 0 0 4px; }
+.smoke-card { background: #f5f7f9; padding: 9px; border-radius: 8px; margin-bottom: 8px; }
+.smoke-card small { display: block; font-size: .7rem; overflow-wrap: anywhere; margin: 5px 0; }
+.smoke-form > label { display: grid; gap: 3px; margin: 6px 0; font-size: .86rem; }
+.smoke-form :is(select,input) { font: inherit; border: 1px solid #aab3bc; border-radius: 5px; padding: 5px; background: white; color: #273445; min-width: 0; }
+.smoke-disclosure { color: #525b66; }
+@media (min-width: 761px) {
+  .smoke-page .location-panel { max-height: calc(100% - 40px); overflow: auto; }
+}
+@media (max-width: 760px) {
+  .smoke-page .smoke-actions button { min-height: 44px; }
+}

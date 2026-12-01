@@ -1,12 +1,12 @@
 import type { Camera } from '../map-core/types.ts';
 
-export const themes = ['admin', 'population', 'income', 'school', 'housing', 'politics', 'indigenous', 'traffic', 'crime', 'child-safety'] as const;
+export const themes = ['admin', 'population', 'income', 'school', 'housing', 'politics', 'indigenous', 'traffic', 'crime', 'smoke', 'child-safety'] as const;
 export type Theme = typeof themes[number];
 export interface Route { theme: Theme; ids: string[]; query: string }
 export function parseRoute(hash: string): Route {
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?');
   const [theme = 'admin', ...ids] = path.split('/').filter(Boolean);
-  if (!themes.includes(theme as Theme) || ids.length > (theme === 'child-safety' ? 1 : theme === 'housing' || theme === 'crime' ? 2 : 3) || ids.some(id => !/^[A-Za-z0-9_-]+$/.test(id))) throw new Error('無效的地圖網址');
+  if (!themes.includes(theme as Theme) || ids.length > (theme === 'child-safety' ? 1 : theme === 'housing' || theme === 'crime' || theme === 'smoke' ? 2 : 3) || ids.some(id => !/^[A-Za-z0-9_-]+$/.test(id))) throw new Error('無效的地圖網址');
   return { theme: theme as Theme, ids, query: new URLSearchParams(query).toString() };
 }
 export function routeHash(route: Route): string {
@@ -21,7 +21,8 @@ export function commonDepth(a: Route, b: Route): number {
 
 /** School IDs cannot be transferred as village codes; housing stops at towns. */
 export function transferTheme(route: Route, theme: Theme, query = ''): Route {
-  const geographicIds = route.theme === 'school' ? route.ids.slice(0, 2) : route.ids;
+  const geographicIds = route.theme === 'school' || route.theme === 'smoke' ? route.ids.slice(0, 2) : route.ids;
+  if (theme === 'smoke') return { theme, ids: geographicIds[0] === '63000' ? geographicIds.slice(0, 2) : ['63000'], query };
   return { theme, ids: geographicIds.slice(0, theme === 'child-safety' ? 1 : theme === 'school' || theme === 'housing' || theme === 'crime' ? 2 : 3), query };
 }
 
