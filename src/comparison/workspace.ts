@@ -64,6 +64,7 @@ export function createComparisonWorkspace(root: HTMLElement, routing: HashRouter
     if (event.relatedTarget && !settings.contains(event.relatedTarget as Node)) setSettingsOpen(false);
   }, { signal: lifetime.signal });
   for (const select of themeSelects) for (const theme of themes) {
+    if (theme === 'smoke') continue;
     const option = document.createElement('option'); option.value = theme; option.textContent = labels[theme]; select.append(option);
   }
   const routers: [HashRouter, HashRouter | undefined] = [routing, undefined];
