@@ -25,3 +25,13 @@
 @media (max-width: 760px) {
   .smoke-page .smoke-actions button { min-height: 44px; }
 }
+.smoke-location-dot {
+  display: block;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #1688ff;
+  box-shadow: 0 1px 5px #10233b99, 0 0 0 5px #1688ff35;
+}

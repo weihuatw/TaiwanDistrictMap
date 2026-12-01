@@ -28,9 +28,9 @@ export function addSmokeLayers(map: Map, base: string, reports: FeatureCollectio
   map.addLayer({ id: 'smoke-designated', source: 'smoke-designated', type: 'fill', paint: { 'fill-color': '#d1172c', 'fill-opacity': .53 } }, before);
   map.addLayer({ id: 'smoke-designated-edge', source: 'smoke-designated', type: 'line', paint: { 'line-color': '#9f1322', 'line-width': 1.25 } }, before);
   map.addLayer({ id: 'smoke-points', source: 'smoke-reports', type: 'circle', paint: {
-    'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3.5, 16, 7],
-    'circle-color': '#292c46', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.3,
-  } }, before);
+    'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 4.5, 16, 8],
+    'circle-color': '#e3212d', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5,
+  } });
 }
 
 export function updateSmokeReports(map: Map, reports: FeatureCollection<Point>) {

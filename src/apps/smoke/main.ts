@@ -35,6 +35,8 @@ export function startSmokeApp(root: HTMLElement, routing?: HashRouter) {
   let position: [number, number] | undefined;
   let reportId = '';
   let marker: Marker | undefined;
+  let locationMarker: Marker | undefined;
+  let locationWatch: number | undefined;
   let widgetCleanup: (() => void) | undefined;
   let challenge: { action: string; token: string } | undefined;
   const supported = new Set<string>();
@@ -358,14 +360,24 @@ export function startSmokeApp(root: HTMLElement, routing?: HashRouter) {
   el('refresh').addEventListener('click', () => void refresh(), opts);
   el('locate').addEventListener('click', () => {
     if (!navigator.geolocation) { status('此瀏覽器無法定位。'); return; }
-    navigator.geolocation.getCurrentPosition(p => {
-      if (lifetime.signal.aborted) return;
+    if (locationWatch !== undefined) navigator.geolocation.clearWatch(locationWatch);
+    status('正在取得定位…');
+    locationWatch = navigator.geolocation.watchPosition(p => {
+      if (lifetime.signal.aborted || !map) return;
       const { longitude, latitude } = p.coords;
-      if (longitude < 121.45 || longitude > 121.68 || latitude < 24.95 || latitude > 25.22) {
-        status('目前定位在臺北市試辦範圍外，仍可在地圖上選點。'); return;
+      const point: [number, number] = [longitude, latitude];
+      if (!locationMarker) {
+        const element = document.createElement('span');
+        element.className = 'smoke-location-dot';
+        element.setAttribute('aria-label', '目前位置');
+        locationMarker = new Marker({ element, anchor: 'center' });
       }
-      map?.map.jumpTo({ center: [longitude, latitude], zoom: 16 });
-    }, () => { if (!lifetime.signal.aborted) status('無法取得定位，可直接在地圖上選點。'); }, { timeout: 8000 });
+      locationMarker.setLngLat(point).addTo(map.map);
+      if (longitude >= 121.45 && longitude <= 121.68 && latitude >= 24.95 && latitude <= 25.22) {
+        map.map.easeTo({ center: point, zoom: Math.max(map.map.getZoom(), 15), duration: 500 });
+        status('藍點表示目前位置。');
+      } else status('目前位置在臺北市地圖範圍外。');
+    }, () => { if (!lifetime.signal.aborted) status('無法取得定位，請檢查定位權限。'); }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 12000 });
   }, opts);
 
   try {
@@ -385,7 +397,9 @@ export function startSmokeApp(root: HTMLElement, routing?: HashRouter) {
   } catch { shell.showInitializationError(() => location.reload()); }
 
   return { restoreRoute, get map() { return map?.map; }, destroy() {
-    lifetime.abort(); clearWidget(); marker?.remove(); nav.destroy(); regions?.destroy(); map?.destroy();
+    lifetime.abort(); clearWidget(); marker?.remove(); locationMarker?.remove();
+    if (locationWatch !== undefined) navigator.geolocation?.clearWatch(locationWatch);
+    nav.destroy(); regions?.destroy(); map?.destroy();
     shell.destroy(); root.classList.remove('smoke-page');
   } };
 }
